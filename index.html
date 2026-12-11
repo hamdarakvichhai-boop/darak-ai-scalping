@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="DARAK AI SCALPING — MT5 robot monitoring dashboard">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>DARAK AI SCALPING</title>
+  <style>
+    :root{--bg:#080909;--panel:#121313;--panel2:#191a19;--line:#292a25;--gold:#d6ad55;--gold2:#f1d58b;--muted:#92938c;--white:#f5f3ed;--green:#39c98a;--red:#f06464;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b0d 0,#080909 42%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+    button,input,select{font:inherit}button{cursor:pointer}
+    .wrap{max-width:520px;margin:auto;padding:env(safe-area-inset-top) 16px calc(26px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 18px}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f2d58b,#9a6e23);display:grid;place-items:center;color:#17120a;font-weight:900;font-size:21px;box-shadow:0 4px 22px #d6ad5530}
+    h1{font-size:15px;letter-spacing:1.5px;margin:0}.subbrand{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+    .lang{border:1px solid var(--line);background:#111;color:var(--gold2);border-radius:12px;padding:8px 11px;font-size:12px}
+    .statusline{display:flex;align-items:center;justify-content:space-between;margin:3px 0 14px;color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #493d20;background:#211b0d;color:var(--gold2);border-radius:99px;padding:7px 10px;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#e4b94f;box-shadow:0 0 10px #e4b94f}
+    .hero{background:linear-gradient(135deg,#1d190f,#121313 70%);border:1px solid #59451e;border-radius:22px;padding:19px;margin-bottom:13px;box-shadow:0 12px 35px #0007}
+    .eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--gold);font-weight:700}.balance{font-size:34px;font-weight:750;letter-spacing:-1px;margin:8px 0 2px}.hint{font-size:11px;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#0c0d0d;border:1px solid #2b2a24;border-radius:13px;padding:11px 9px}.stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}.stat strong{font-size:16px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px}.card h2{font-size:13px;margin:0 0 13px}.muted{color:var(--muted)}.value{font-size:20px;font-weight:700}.green{color:var(--green)}.red{color:var(--red)}
+    .section{margin:17px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}.sectionhead h2{font-size:14px;margin:0}.sectionhead span{font-size:10px;color:var(--muted)}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:13px;padding:14px 10px;font-weight:750;font-size:13px}.btn:disabled{opacity:.35;cursor:not-allowed}.start{background:linear-gradient(135deg,#e5c36f,#a77a2d);color:#171108}.stop{background:#2a1717;color:#ff9292;border:1px solid #653333}
+    .row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #242522;font-size:12px}.row:last-child{border:0}.tag{font-size:10px;padding:5px 8px;border-radius:8px;background:#24241e;color:var(--gold2)}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:10px;margin:0 0 6px}.field input,.field select{width:100%;background:#090a0a;color:var(--white);border:1px solid #33342f;border-radius:10px;padding:11px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}
+    .notice{font-size:11px;line-height:1.55;color:#c8b98f;background:#211c10;border:1px solid #4a3a1d;padding:12px;border-radius:12px;margin-top:12px}
+    .tabs{position:sticky;bottom:0;background:#0b0c0cee;backdrop-filter:blur(14px);display:grid;grid-template-columns:repeat(4,1fr);gap:3px;border:1px solid #292a25;border-radius:16px;padding:6px;margin-top:18px}
+    .tab{background:transparent;border:0;color:var(--muted);padding:9px 2px;border-radius:11px;font-size:10px}.tab.active{background:#2a2111;color:var(--gold2)}.tab b{display:block;font-size:16px;margin-bottom:4px}
+    .page{display:none}.page.active{display:block}.empty{text-align:center;color:var(--muted);font-size:12px;padding:22px 8px}.footer{text-align:center;color:#66675f;font-size:10px;padding:15px 5px 4px}
+    .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#24231e;border:1px solid #665027;color:#f5e4b7;padding:11px 15px;border-radius:12px;font-size:12px;display:none;max-width:90%;z-index:9}
+    @media(min-width:520px){.wrap{padding-top:20px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">D</div><div><h1>DARAK AI</h1><div class="subbrand">SCALPING EA · V1.0</div></div></div>
+    <button class="lang" id="langBtn" aria-label="Change language">ខ្មែរ / EN</button>
+  </header>
+
+  <div class="statusline"><span id="marketLabel">MARKET · XAUUSD</span><span class="pill"><i class="dot"></i><span id="connectionText">NOT CONNECTED</span></span></div>
+
+  <main>
+    <section class="page active" id="dashboard">
+      <div class="hero">
+        <div class="eyebrow" data-en="ACCOUNT EQUITY" data-kh="ទឹកប្រាក់សរុបក្នុងគណនី">ACCOUNT EQUITY</div>
+        <div class="balance" id="equity">$0.00</div>
+        <div class="hint" data-en="Waiting for MT5 bridge connection" data-kh="កំពុងរង់ចាំការភ្ជាប់ MT5 Bridge">Waiting for MT5 bridge connection</div>
+        <div class="stats">
+          <div class="stat"><small data-en="BALANCE" data-kh="សមតុល្យ">BALANCE</small><strong id="balance">$0.00</strong></div>
+          <div class="stat"><small data-en="TODAY P/L" data-kh="ចំណេញ/ខាតថ្ងៃនេះ">TODAY P/L</small><strong id="pnl">$0.00</strong></div>
+          <div class="stat"><small data-en="OPEN TRADES" data-kh="អូឌ័រកំពុងបើក">OPEN TRADES</small><strong id="openTrades">0</strong></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><div class="muted" style="font-size:10px;margin-bottom:8px" data-en="BOT STATUS" data-kh="ស្ថានភាពរ៉ូបូត">BOT STATUS</div><div class="value" id="botStatus">OFFLINE</div></div>
+        <div class="card"><div class="muted" style="font-size:10px;margin-bottom:8px" data-en="TRADING PAIR" data-kh="គូជួញដូរ">TRADING PAIR</div><div class="value">XAUUSD</div></div>
+      </div>
+
+      <div class="section">
+        <div class="sectionhead"><h2 data-en="Robot controls" data-kh="ការគ្រប់គ្រងរ៉ូបូត">Robot controls</h2><span data-en="Requires secure bridge" data-kh="ត្រូវការភ្ជាប់ Bridge">Requires secure bridge</span></div>
+        <div class="controls"><button class="btn start" id="startBtn" disabled>▶ START BOT</button><button class="btn stop" id="stopBtn" disabled>■ STOP BOT</button></div>
+        <div class="notice" data-en="Safety lock: trading controls stay disabled until a real, authenticated MT5 bridge is configured. This app does not place trades by itself." data-kh="សុវត្ថិភាព៖ ប៊ូតុងជួញដូរនឹងមិនដំណើរការទេ រហូតដល់ភ្ជាប់ MT5 Bridge ពិតប្រាកដ និងមានសុវត្ថិភាព។ App នេះមិនអាចបើកអូឌ័រដោយខ្លួនឯងបានទេ។">Safety lock: trading controls stay disabled until a real, authenticated MT5 bridge is configured. This app does not place trades by itself.</div>
+      </div>
+
+      <div class="section card">
+        <div class="sectionhead"><h2 data-en="Trading configuration" data-kh="ការកំណត់ការជួញដូរ">Trading configuration</h2><span class="tag">DEMO FIRST</span></div>
+        <div class="row"><span>Broker</span><strong>Exness · MT5</strong></div>
+        <div class="row"><span>Timeframes</span><strong>M1 + M5</strong></div>
+        <div class="row"><span>Strategy</span><strong>Hybrid Scalping</strong></div>
+        <div class="row"><span>Entry mode</span><strong class="tag">Aggressive</strong></div>
+      </div>
+    </section>
+
+    <section class="page" id="trades">
+      <div class="sectionhead"><h2 data-en="Open positions" data-kh="អូឌ័រកំពុងបើក">Open positions</h2><span>XAUUSD</span></div>
+      <div class="card"><div class="empty" data-en="No live MT5 data. Connect the bridge to view positions." data-kh="មិនទាន់មានទិន្នន័យ MT5 ផ្ទាល់ទេ។ សូមភ្ជាប់ Bridge ដើម្បីមើលអូឌ័រ។">No live MT5 data. Connect the bridge to view positions.</div></div>
+      <div class="sectionhead" style="margin-top:20px"><h2 data-en="Recent activity" data-kh="សកម្មភាពថ្មីៗ">Recent activity</h2></div>
+      <div class="card"><div class="empty" data-en="Activity will appear after bridge connection." data-kh="សកម្មភាពនឹងបង្ហាញក្រោយពេលភ្ជាប់ Bridge។">Activity will appear after bridge connection.</div></div>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="sectionhead"><h2 data-en="Risk & strategy settings" data-kh="ការកំណត់ហានិភ័យ និងយុទ្ធសាស្ត្រ">Risk & strategy settings</h2><span>V1.0</span></div>
+      <div class="card">
+        <div class="formgrid">
+          <div class="field"><label data-en="Risk per trade (%)" data-kh="ហានិភ័យក្នុងមួយអូឌ័រ (%)">Risk per trade (%)</label><input value="0.5" readonly></div>
+          <div class="field"><label data-en="Daily loss limit (%)" data-kh="កម្រិតខាតប្រចាំថ្ងៃ (%)">Daily loss limit (%)</label><input value="2.0" readonly></div>
+          <div class="field"><label data-en="Max open trades" data-kh="អូឌ័រអតិបរមា">Max open trades</label><input value="1" readonly></div>
+          <div class="field"><label data-en="Reward / Risk" data-kh="ចំណេញធៀបហានិភ័យ">Reward / Risk</label><input value="1 : 1.5" readonly></div>
+        </div>
+        <div class="notice" data-en="These are display defaults only. They must be validated and enforced inside the MT5 EA, not trusted to the phone app." data-kh="នេះជាតម្លៃបង្ហាញដំបូងប៉ុណ្ណោះ។ ត្រូវផ្ទៀងផ្ទាត់ និងអនុវត្តនៅក្នុង MT5 EA មិនមែនពឹងលើ App ទូរស័ព្ទទេ។">These are display defaults only. They must be validated and enforced inside the MT5 EA, not trusted to the phone app.</div>
+      </div>
+      <div class="sectionhead" style="margin-top:20px"><h2 data-en="Connection" data-kh="ការតភ្ជាប់">Connection</h2></div>
+      <div class="card">
+        <div class="field"><label>MT5 Bridge URL</label><input id="bridgeUrl" placeholder="https://your-secure-server.example"></div>
+        <p class="muted" style="font-size:10px;line-height:1.5" data-en="Bridge URL setup is reserved for the next integration step. Never enter your MT5 password or investor/master password here." data-kh="ការកំណត់ Bridge URL នឹងធ្វើនៅជំហានភ្ជាប់បន្ទាប់។ កុំបញ្ចូលពាក្យសម្ងាត់ MT5 ឬ Master/Investor Password នៅទីនេះ។">Bridge URL setup is reserved for the next integration step. Never enter your MT5 password or investor/master password here.</p>
+        <button class="btn start" style="width:100%" id="saveBtn" data-en="SAVE DISPLAY SETTINGS" data-kh="រក្សាទុកការកំណត់">SAVE DISPLAY SETTINGS</button>
+      </div>
+    </section>
+
+    <section class="page" id="about">
+      <div class="card">
+        <div class="eyebrow">DARAK AI SCALPING</div><h2 style="margin:8px 0">Version 1.0 · Android PWA</h2>
+        <p class="muted" style="font-size:12px;line-height:1.6" data-en="A bilingual mobile dashboard concept for monitoring an MT5 Expert Advisor. The EA runs on MT5 desktop/VPS; this app is a control and monitoring interface." data-kh="ផ្ទាំងគ្រប់គ្រងទូរស័ព្ទពីរភាសា សម្រាប់តាមដាន MT5 Expert Advisor។ EA ដំណើរការលើ MT5 Desktop/VPS ចំណែក App នេះប្រើសម្រាប់បញ្ជា និងតាមដាន។">A bilingual mobile dashboard concept for monitoring an MT5 Expert Advisor. The EA runs on MT5 desktop/VPS; this app is a control and monitoring interface.</p>
+        <div class="row"><span>Platform</span><strong>Android / Chrome PWA</strong></div>
+        <div class="row"><span>Broker target</span><strong>Exness MT5</strong></div>
+        <div class="row"><span>Instrument</span><strong>XAUUSD</strong></div>
+        <div class="notice" data-en="Trading involves substantial risk. Start with a demo account. No profit is guaranteed." data-kh="ការជួញដូរមានហានិភ័យខ្ពស់។ សូមចាប់ផ្តើមពីគណនី Demo។ មិនមានការធានាប្រាក់ចំណេញទេ។">Trading involves substantial risk. Start with a demo account. No profit is guaranteed.</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-page="dashboard"><b>⌂</b><span data-en="Home" data-kh="ទំព័រដើម">Home</span></button>
+    <button class="tab" data-page="trades"><b>⇄</b><span data-en="Trades" data-kh="អូឌ័រ">Trades</span></button>
+    <button class="tab" data-page="settings"><b>⚙</b><span data-en="Settings" data-kh="ការកំណត់">Settings</span></button>
+    <button class="tab" data-page="about"><b>ⓘ</b><span data-en="About" data-kh="អំពីកម្មវិធី">About</span></button>
+  </nav>
+  <div class="footer">DARAK AI · BUILT FOR DEMO TESTING · V1.0</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  let language = localStorage.getItem('darak-language') || 'both';
+  const langBtn = document.getElementById('langBtn');
+  function applyLanguage(){
+    const kh = language === 'khmer';
+    document.querySelectorAll('[data-en][data-kh]').forEach(el=>{
+      el.textContent = language === 'both' ? (el.dataset.kh + ' / ' + el.dataset.en) : (kh ? el.dataset.kh : el.dataset.en);
+    });
+    langBtn.textContent = language === 'both' ? 'ខ្មែរ / EN' : (kh ? 'ខ្មែរ' : 'EN');
+  }
+  langBtn.addEventListener('click',()=>{
+    language = language === 'both' ? 'khmer' : language === 'khmer' ? 'english' : 'both';
+    localStorage.setItem('darak-language',language); applyLanguage();
+  });
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
+    document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.page));
+  }));
+  function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+  document.getElementById('saveBtn').addEventListener('click',()=>{
+    const url=document.getElementById('bridgeUrl').value.trim();
+    if(url && !url.startsWith('https://')){toast('Use a secure HTTPS bridge URL.');return}
+    localStorage.setItem('darak-bridge-url',url);
+    toast('Display setting saved. Bridge is not connected.');
+  });
+  document.getElementById('bridgeUrl').value=localStorage.getItem('darak-bridge-url')||'';
+  applyLanguage();
+  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>

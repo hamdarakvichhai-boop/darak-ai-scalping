@@ -1,0 +1,19 @@
+{
+  "name": "DARAK AI SCALPING",
+  "short_name": "DARAK AI",
+  "description": "Bilingual MT5 scalping EA dashboard",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080909",
+  "theme_color": "#090909",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
